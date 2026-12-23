@@ -2,12 +2,10 @@
 
 
 def new_score():
-    """A simple counter of the player's results."""
     return {"wins": 0, "losses": 0, "draws": 0}
 
 
 def add_result(score, result):
-    """Add one result to the score. result is "win", "loss" or "draw"."""
     if result == "win":
         score["wins"] += 1
     elif result == "loss":
