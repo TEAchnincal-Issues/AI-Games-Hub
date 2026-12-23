@@ -14,7 +14,7 @@ GAMES = [
     ("Hangman", hangman),
     ("Rock Paper Scissors", rock_paper_scissors),
     ("Guess the Animal", guess_the_animal),
-    ("Dots and Boxes", dots_and_boxes),
+    ("Escape Room", escape_room),
 ]
 
 LINE = "=" * 40
