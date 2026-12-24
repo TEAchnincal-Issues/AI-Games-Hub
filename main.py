@@ -4,7 +4,7 @@ import number_guessing
 import hangman
 import rock_paper_scissors
 import guess_the_animal
-import import escape_room
+import escape_room
 
 from utils import new_score, add_result, score_line, ask_int
 
