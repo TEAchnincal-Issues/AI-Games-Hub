@@ -38,7 +38,7 @@ def main():
 
     while True:
         show_menu(score)
-        choice = ask_int("Choose a game: ", 0, len(GAMES))
+        choice=ask_int("Choose a game (0-6): ", 0, len(GAMES))
 
         if choice == 0:
             print("\nGoodbye!")

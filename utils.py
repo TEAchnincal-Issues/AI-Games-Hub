@@ -41,4 +41,4 @@ def ask_choice(prompt, options):
 def ask_difficulty():
     """Easy / Medium / Hard."""
     print("\nDifficulty:")
-    return ask_choice("Choose difficulty: ", ["Easy", "Medium", "Hard"]).lower()
+    return ask_choice("Choose difficulty (1-3): ", ["Easy", "Medium", "Hard"]).lower()
