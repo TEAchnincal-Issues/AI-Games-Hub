@@ -50,6 +50,8 @@ def main():
             continue
 
         result = module.play(score)
+        if result == "exit":
+            continue
         add_result(score, result)
         print(f"\nResult: {result.upper()}")
 
