@@ -16,7 +16,7 @@ WORDS = {
         {"word": "RIVER", "category": "Nature", "hint": "R"},
         {"word": "BREAD", "category": "Food", "hint": "B"},
         {"word": "CLOUD", "category": "Technology", "hint": "C"},
-        {"word": "PAPER", "category": "Education", "hint": "P"},
+        {"word": "PAPER", "category": "Education", "hint": "P"}
     ],
     "medium": [
         {"word": "PYTHON", "category": "Programming", "hint": "P"},
@@ -30,7 +30,7 @@ WORDS = {
         {"word": "BRIDGE", "category": "Engineering", "hint": "B"},
         {"word": "FOREST", "category": "Nature", "hint": "F"},
         {"word": "CAMERA", "category": "Technology", "hint": "C"},
-        {"word": "PUZZLE", "category": "Games", "hint": "P"},
+        {"word": "PUZZLE", "category": "Games", "hint": "P"}
     ],
     "hard": [
         {"word": "ALGORITHM", "category": "Computer Science", "hint": "A"},
@@ -44,7 +44,7 @@ WORDS = {
         {"word": "MICROSCOPE", "category": "Science", "hint": "M"},
         {"word": "ARCHITECT", "category": "Professions", "hint": "A"},
         {"word": "EARTHQUAKE", "category": "Natural Disasters", "hint": "E"},
-        {"word": "HYPOTHESIS", "category": "Science", "hint": "H"},
+        {"word": "HYPOTHESIS", "category": "Science", "hint": "H"}
     ],
 }
 
@@ -88,23 +88,30 @@ def show_instructions():
 
 
 def word_display(secret, guessed):
-    return " ".join(letter if letter in guessed else "_" for letter in secret)
+    letters = []
 
+    for letter in secret:
+        if letter in guessed:
+            letters.append(letter)
+        else:
+            letters.append("_")
 
-def is_solved(secret, guessed):
-    return all(letter in guessed for letter in secret)
+    return " ".join(letters)
 
 
 def show_header(secret, category, guessed, wrong_letters, wrong_words,
                 attempts, hints_left, round_score, wrong_guesses,
                 max_attempts):
+
     print("\n" + LINE)
     print("HANGMAN".center(65))
     print(LINE)
 
+    # Choose the drawing stage
     stage = min(6, round(wrong_guesses * 6 / max_attempts))
     picture = HANGMAN_PICTURES[stage]
 
+    # Game information on the left
     left = [
         f"Attempts Left: {attempts}",
         f"Hints Left: {hints_left}",
@@ -113,41 +120,69 @@ def show_header(secret, category, guessed, wrong_letters, wrong_words,
         "",
         "WORD:",
         word_display(secret, guessed),
-        "",
+        ""
     ]
 
-    right = ["+------------------+", "|     HANGMAN      |"]
-    right += ["|" + " " * 18 + "|"] * 4
-    right += ["+------------------+"]
+    # Character frame on the right
+    right = [
+        "+------------------+",
+        "|     HANGMAN      |",
+        "|                  |",
+        "|                  |",
+        "|                  |",
+        "|                  |",
+        "+------------------+"
+    ]
 
-    for i, part in enumerate(picture):
-        right[i + 2] = "|" + part.center(18) + "|"
+    # Add the character inside the frame
+    for i in range(len(picture)):
+        right[i + 2] = "|" + picture[i].center(18) + "|"
 
-    for i, box in enumerate(right):
+    # Display both sides
+    for i in range(len(right)):
         text = left[i] if i < len(left) else ""
-        print(f"  {text:<30} {box}")
+        print(f"  {text:<30} {right[i]}")
 
     if wrong_letters:
         print("\nWrong Letters:", ", ".join(sorted(wrong_letters)))
+
     if wrong_words:
         print("Wrong Words:", ", ".join(sorted(wrong_words)))
 
     print(LINE)
 
 
+def is_solved(secret, guessed):
+    for letter in secret:
+        if letter not in guessed:
+            return False
+
+    return True
+
+
 def get_letter(guessed):
     while True:
         letter = input("\nEnter a letter: ").strip().upper()
+
         if len(letter) == 1 and letter.isalpha():
             if letter in guessed:
                 print("You already tried that letter.")
                 continue
+
             return letter
+
         print("Please enter one letter only.")
 
 
 def reveal_hint(secret, guessed):
-    letter = random.choice([l for l in secret if l not in guessed])
+    remaining = []
+
+    for letter in secret:
+        if letter not in guessed:
+            remaining.append(letter)
+
+    letter = random.choice(remaining)
+
     print(f"\nHint: The word contains the letter '{letter}'.")
     return letter
 
@@ -156,41 +191,55 @@ def play_round(word_data, difficulty):
     secret = word_data["word"]
     category = word_data["category"]
     starting_letter = word_data["hint"]
+
     settings = DIFFICULTY_SETTINGS[difficulty]
 
     attempts = settings["attempts"]
     max_attempts = attempts
     hints_left = settings["hints"]
+
     guessed = {starting_letter}
     wrong_letters = set()
     wrong_words = set()
+
     round_score = STARTING_SCORE
     gave_up = False
 
     print("\n" + LINE)
     print("NEW WORD".center(65))
     print(LINE)
+
     print(f"\nThe word has {len(secret)} letters.")
     print(f"Category: {category}")
     print(f"Starting letter: {starting_letter}")
 
     while attempts > 0 and not is_solved(secret, guessed):
-        show_header(secret, category, guessed, wrong_letters, wrong_words,
-                    attempts, hints_left, round_score,
-                    len(wrong_letters) + len(wrong_words), max_attempts)
+
+        wrong_guesses = len(wrong_letters) + len(wrong_words)
+
+        show_header(
+            secret, category, guessed, wrong_letters, wrong_words,
+            attempts, hints_left, round_score,
+            wrong_guesses, max_attempts
+        )
 
         options = ["Guess a Letter", "Guess the Full Word"]
+
         if hints_left > 0:
             options.append("Get a Hint")
+
         options.append("Give Up")
 
         choice = ask_choice("What would you like to do? ", options)
 
         if choice == "Guess a Letter":
+
             letter = get_letter(guessed | wrong_letters)
+
             if letter in secret:
                 guessed.add(letter)
                 print(f"\nGood! '{letter}' is in the word.")
+
             else:
                 wrong_letters.add(letter)
                 attempts -= 1
@@ -198,12 +247,16 @@ def play_round(word_data, difficulty):
                 print(f"\nWrong! '{letter}' is not in the word.")
 
         elif choice == "Guess the Full Word":
+
             full_guess = input("\nEnter the full word: ").strip().upper()
+
             if full_guess == secret:
                 guessed.update(secret)
                 print("\nExcellent! You guessed the full word!")
+
             elif full_guess in wrong_words:
                 print("\nYou already tried this word.")
+
             else:
                 wrong_words.add(full_guess)
                 attempts -= 1
@@ -211,9 +264,12 @@ def play_round(word_data, difficulty):
                 print("\nWrong word! Try again.")
 
         elif choice == "Get a Hint":
+
             hints_left -= 1
             round_score = max(0, round_score - 2)
-            guessed.add(reveal_hint(secret, guessed))
+
+            letter = reveal_hint(secret, guessed)
+            guessed.add(letter)
 
         else:
             gave_up = True
@@ -229,15 +285,16 @@ def play_round(word_data, difficulty):
         print("-" * 65)
         return True, round_score
 
-    print("You gave up this round." if gave_up else "You ran out of attempts!")
+    if gave_up:
+        print("You gave up this round.")
+    else:
+        print("You ran out of attempts!")
+
     print(f"The correct word was: {secret}")
     print("You earned: 0 points.")
     print("-" * 65)
+
     return False, 0
-
-
-def count_solved(results):
-    return sum(1 for result in results if result["solved"])
 
 
 def show_summary(results, total_score):
@@ -245,14 +302,24 @@ def show_summary(results, total_score):
     print("GAME SUMMARY".center(65))
     print(LINE)
 
-    won = count_solved(results)
+    won = 0
+
+    for result in results:
+        if result["solved"]:
+            won += 1
+
     print(f"\nWords Guessed: {won}/{ROUNDS}")
     print(f"Total Game Score: {total_score}/{ROUNDS * STARTING_SCORE}")
+
     print("\nYour Results:")
 
     for index, result in enumerate(results, 1):
         status = "Correct" if result["solved"] else "Not Guessed"
-        print(f"{index}. {result['word']:<12} {status:<12} {result['score']} points")
+
+        print(
+            f"{index}. {result['word']:<12} "
+            f"{status:<12} {result['score']} points"
+        )
 
     print("\n" + LINE)
 
@@ -271,28 +338,45 @@ def show_summary(results, total_score):
 def play(score):
     print("\n" + LINE)
     print("WELCOME TO HANGMAN".center(65))
+
     show_instructions()
 
     difficulty = ask_difficulty()
+
     print("\n" + LINE)
     print(f"Difficulty: {difficulty.upper()}")
     print(LINE)
 
     words = random.sample(WORDS[difficulty], ROUNDS)
+
     results = []
     total_score = 0
 
     for index, word in enumerate(words, 1):
+
         print(f"\n\nROUND {index} OF {ROUNDS}")
+
         solved, round_score = play_round(word, difficulty)
+
         total_score += round_score
-        results.append({"word": word["word"], "solved": solved, "score": round_score})
+
+        results.append({
+            "word": word["word"],
+            "solved": solved,
+            "score": round_score
+        })
+
         if index < ROUNDS:
             input("\nPress Enter for the next word...")
 
     show_summary(results, total_score)
 
-    won = count_solved(results)
+    won = 0
+
+    for result in results:
+        if result["solved"]:
+            won += 1
+
     if won >= 2:
         return "win"
     elif won == 1:
