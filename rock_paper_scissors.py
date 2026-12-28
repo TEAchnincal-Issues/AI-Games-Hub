@@ -16,7 +16,7 @@ from colorama import init, Back
 init(autoreset=True)
 
 desc="""
-🎮 **Welcome to Rock, Paper, Scissors!**
+**Welcome to Rock, Paper, Scissors!**
 
 Get ready to challenge the computer in this classic game!
 
@@ -28,8 +28,12 @@ Get ready to challenge the computer in this classic game!
 **Game Rules:**
 - Choose Rock, Paper, or Scissors.
 - The computer will randomly make its choice.
-- Both choices will be compared to determine the winner.
-- If both choices are the same, it's a tie!
+- Both choices will be compared to determine the winner of each round.
+- If both choices are the same, the round is a tie and no one gets a point.
+- The first player to reach the required number of wins wins the game immediately.
+- If all rounds are completed before anyone reaches the required number of wins, the player with more wins is the winner.
+- If both players have the same number of wins at the end, the game ends in a draw.
+
 
 🏆 **Let's see if you can beat the computer. Good luck!**
 """
@@ -41,7 +45,7 @@ li = ["Rock" , "Paper" , "Scissors"]
 DIFFICULTY_SETTINGS = {
     "easy": [3,2],
     "medium": [5,3],
-    "hard": [7,5]
+    "hard": [7,4]
 }
 
 
@@ -95,7 +99,8 @@ Computer        : {computer_wins}
 
 def start():
     print(desc)
-    
+    input("Press Enter to start...")
+
     difficulty = ask_difficulty()
 
     num_of_rounds = DIFFICULTY_SETTINGS[difficulty][0]
@@ -145,10 +150,10 @@ def play(score):
 
     display_final_result(player_wins, computer_wins, target)
 
-    if player_wins >= target:
+    if player_wins > computer_wins:
         return "win"
 
-    elif computer_wins >= target:
+    elif computer_wins > player_wins:
         return "loss"
 
     else:
@@ -162,9 +167,9 @@ def display_final_result(player_wins, computer_wins, target):
 ====================================
 """)
 
-    if player_wins >= target:
+    if player_wins > computer_wins:
         print(Back.GREEN + "             YOU WON!             ")
-    elif computer_wins >= target:
+    elif computer_wins > player_wins:
         print(Back.RED + "             YOU LOST!            ")
     else:
         print(Back.YELLOW + "           IT'S A DRAW!           ")
@@ -178,3 +183,4 @@ Computer        : {computer_wins}
 Required Wins   : {target}
 ====================================
 """)
+    input("Press Enter to continue...")
