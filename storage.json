@@ -1,14 +1,112 @@
 [
     {
-        "name": "salma",
-        "phone": "01015794882",
-        "age": 20,
-        "email": "salma@gamil.com",
+        "name": "saloooma",
+        "email": "salma@gmail.com",
         "password": "12345678",
         "score": {
-            "wins": 0,
-            "losses": 0,
-            "draws": 0
+            "wins": 24,
+            "losses": 15,
+            "draws": 8
+        }
+    },
+    {
+        "name": "rahma",
+        "email": "rahma@gmail.com",
+        "password": "56789",
+        "score": {
+            "wins": 22,
+            "losses": 20,
+            "draws": 6
+        }
+    },
+    {
+        "name": "huda",
+        "email": "hudhud@gmail.com",
+        "password": "123",
+        "score": {
+            "wins": 18,
+            "losses": 19,
+            "draws": 9
+        }
+    },
+    {
+        "name": "Menna btl3b",
+        "email": "mennadiab310@gmail.com",
+        "password": "menna",
+        "score": {
+            "wins": 28,
+            "losses": 15,
+            "draws": 7
+        }
+    },
+    {
+        "name": "lina",
+        "email": "lina@gmail.com",
+        "password": "777",
+        "score": {
+            "wins": 26,
+            "losses": 16,
+            "draws": 9
+        }
+    },
+    {
+        "name": "yomna",
+        "email": "yomna@gmail.com",
+        "password": "2468",
+        "score": {
+            "wins": 19,
+            "losses": 22,
+            "draws": 8
+        }
+    },
+    {
+        "name": "yara",
+        "email": "khattab@gmail.com",
+        "password": "12345",
+        "score": {
+            "wins": 35,
+            "losses": 10,
+            "draws": 6
+        }
+    },
+    {
+        "name": "Maya Yaser",
+        "email": "maya.yaser@example.com",
+        "password": "DemoOnly-Maya-2026",
+        "score": {
+            "wins": 32,
+            "losses": 12,
+            "draws": 6
+        }
+    },
+    {
+        "name": "Roqia Elsayed",
+        "email": "roqia.elsayed@example.com",
+        "password": "DemoOnly-Roqia-2026",
+        "score": {
+            "wins": 27,
+            "losses": 15,
+            "draws": 8
+        }
+    },
+    {
+        "name": "Nour Hassan",
+        "email": "nour.hassan@example.com",
+        "password": "DemoOnly-Nour-2026",
+        "score": {
+            "wins": 18,
+            "losses": 24,
+            "draws": 7
+        }
+    },
+    {
+        "name": "Farah Adel",
+        "email": "farah.adel@example.com",
+        "password": "DemoOnly-Farah-2026",
+        "score": {
+            "wins": 21,
+            "losses": 21,
+            "draws": 6
         }
     }
 ]
