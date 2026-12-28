@@ -1,10 +1,28 @@
 [
     {
-        "name": "salma",
-        "phone": "01015794882",
-        "age": 20,
-        "email": "salma@gamil.com",
+        "name": "saloooma",
+        "email": "salma@gmail.com",
         "password": "12345678",
+        "score": {
+            "wins": 1,
+            "losses": 2,
+            "draws": 2
+        }
+    },
+    {
+        "name": "rahma",
+        "email": "rahma@gmail.com",
+        "password": "56789",
+        "score": {
+            "wins": 1,
+            "losses": 0,
+            "draws": 0
+        }
+    },
+    {
+        "name": "huda",
+        "email": "hudhud@gmail.com",
+        "password": "123",
         "score": {
             "wins": 0,
             "losses": 0,
