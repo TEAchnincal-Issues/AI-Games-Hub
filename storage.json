@@ -1,102 +1,112 @@
 [
     {
-        "name": "يارا خطاب",
-        "email": "yara.khattab@example.com",
-        "password": "yara-demo-123",
-        "score": {
-            "wins": 18,
-            "losses": 5,
-            "draws": 3
-        }
-    },
-    {
-        "name": "مايا ياسر",
-        "email": "maya.yaser@example.com",
-        "password": "maya-demo-123",
-        "score": {
-            "wins": 15,
-            "losses": 7,
-            "draws": 4
-        }
-    },
-    {
-        "name": "منة دياب",
-        "email": "mennadiab310@gmail.com",
-        "password": "menna",
-        "score": {
-            "wins": 14,
-            "losses": 8,
-            "draws": 3
-        }
-    },
-    {
-        "name": "رقية السيد",
-        "email": "roquia.elsayed@example.com",
-        "password": "roquia-demo-123",
-        "score": {
-            "wins": 12,
-            "losses": 6,
-            "draws": 5
-        }
-    },
-    {
-        "name": "سلمى نصر",
+        "name": "saloooma",
         "email": "salma@gmail.com",
         "password": "12345678",
         "score": {
-            "wins": 11,
-            "losses": 9,
-            "draws": 4
+            "wins": 24,
+            "losses": 15,
+            "draws": 8
         }
     },
     {
-        "name": "لينا أسامة",
+        "name": "rahma",
+        "email": "rahma@gmail.com",
+        "password": "56789",
+        "score": {
+            "wins": 22,
+            "losses": 20,
+            "draws": 6
+        }
+    },
+    {
+        "name": "huda",
+        "email": "hudhud@gmail.com",
+        "password": "123",
+        "score": {
+            "wins": 18,
+            "losses": 19,
+            "draws": 9
+        }
+    },
+    {
+        "name": "Menna btl3b",
+        "email": "mennadiab310@gmail.com",
+        "password": "menna",
+        "score": {
+            "wins": 28,
+            "losses": 15,
+            "draws": 7
+        }
+    },
+    {
+        "name": "lina",
         "email": "lina@gmail.com",
         "password": "777",
         "score": {
-            "wins": 10,
-            "losses": 11,
-            "draws": 2
+            "wins": 26,
+            "losses": 16,
+            "draws": 9
         }
     },
     {
-        "name": "أحمد علي",
-        "email": "ahmed.ali@example.com",
-        "password": "ahmed-demo-123",
+        "name": "yomna",
+        "email": "yomna@gmail.com",
+        "password": "2468",
         "score": {
-            "wins": 8,
+            "wins": 19,
+            "losses": 22,
+            "draws": 8
+        }
+    },
+    {
+        "name": "yara",
+        "email": "khattab@gmail.com",
+        "password": "12345",
+        "score": {
+            "wins": 35,
             "losses": 10,
-            "draws": 2
+            "draws": 6
         }
     },
     {
-        "name": "نور حسن",
+        "name": "Maya Yaser",
+        "email": "maya.yaser@example.com",
+        "password": "DemoOnly-Maya-2026",
+        "score": {
+            "wins": 32,
+            "losses": 12,
+            "draws": 6
+        }
+    },
+    {
+        "name": "Roqia Elsayed",
+        "email": "roqia.elsayed@example.com",
+        "password": "DemoOnly-Roqia-2026",
+        "score": {
+            "wins": 27,
+            "losses": 15,
+            "draws": 8
+        }
+    },
+    {
+        "name": "Nour Hassan",
         "email": "nour.hassan@example.com",
-        "password": "nour-demo-123",
+        "password": "DemoOnly-Nour-2026",
         "score": {
-            "wins": 6,
-            "losses": 8,
-            "draws": 3
+            "wins": 18,
+            "losses": 24,
+            "draws": 7
         }
     },
     {
-        "name": "كريم مصطفى",
-        "email": "karim.mostafa@example.com",
-        "password": "karim-demo-123",
+        "name": "Farah Adel",
+        "email": "farah.adel@example.com",
+        "password": "DemoOnly-Farah-2026",
         "score": {
-            "wins": 4,
-            "losses": 6,
-            "draws": 2
-        }
-    },
-    {
-        "name": "فريدة إبراهيم",
-        "email": "farida.ibrahim@example.com",
-        "password": "farida-demo-123",
-        "score": {
-            "wins": 2,
-            "losses": 4,
-            "draws": 1
+            "wins": 21,
+            "losses": 21,
+            "draws": 6
         }
     }
 ]
