@@ -38,5 +38,15 @@
             "losses": 0,
             "draws": 1
         }
+    },
+    {
+        "name": "lina",
+        "email": "lina@gmail.com",
+        "password": "777",
+        "score": {
+            "wins": 1,
+            "losses": 0,
+            "draws": 0
+        }
     }
 ]
