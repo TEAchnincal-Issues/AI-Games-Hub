@@ -4,9 +4,9 @@
         "email": "salma@gmail.com",
         "password": "12345678",
         "score": {
-            "wins": 24,
-            "losses": 15,
-            "draws": 8
+            "wins": 1,
+            "losses": 2,
+            "draws": 2
         }
     },
     {
@@ -14,9 +14,9 @@
         "email": "rahma@gmail.com",
         "password": "56789",
         "score": {
-            "wins": 22,
-            "losses": 20,
-            "draws": 6
+            "wins": 3,
+            "losses": 0,
+            "draws": 1
         }
     },
     {
@@ -24,9 +24,9 @@
         "email": "hudhud@gmail.com",
         "password": "123",
         "score": {
-            "wins": 18,
-            "losses": 19,
-            "draws": 9
+            "wins": 0,
+            "losses": 0,
+            "draws": 0
         }
     },
     {
@@ -34,9 +34,9 @@
         "email": "mennadiab310@gmail.com",
         "password": "menna",
         "score": {
-            "wins": 28,
-            "losses": 15,
-            "draws": 7
+            "wins": 1,
+            "losses": 0,
+            "draws": 1
         }
     },
     {
@@ -44,9 +44,9 @@
         "email": "lina@gmail.com",
         "password": "777",
         "score": {
-            "wins": 26,
-            "losses": 16,
-            "draws": 9
+            "wins": 1,
+            "losses": 0,
+            "draws": 0
         }
     },
     {
@@ -54,9 +54,9 @@
         "email": "yomna@gmail.com",
         "password": "2468",
         "score": {
-            "wins": 19,
-            "losses": 22,
-            "draws": 8
+            "wins": 8,
+            "losses": 2,
+            "draws": 1
         }
     },
     {
@@ -64,49 +64,29 @@
         "email": "khattab@gmail.com",
         "password": "12345",
         "score": {
-            "wins": 35,
-            "losses": 10,
-            "draws": 6
+            "wins": 7,
+            "losses": 1,
+            "draws": 0
         }
     },
     {
-        "name": "Maya Yaser",
-        "email": "maya.yaser@example.com",
-        "password": "DemoOnly-Maya-2026",
+        "name": "yusr",
+        "email": "yusr@gmail.com",
+        "password": "1357",
         "score": {
-            "wins": 32,
-            "losses": 12,
-            "draws": 6
+            "wins": 6,
+            "losses": 0,
+            "draws": 5
         }
     },
     {
-        "name": "Roqia Elsayed",
-        "email": "roqia.elsayed@example.com",
-        "password": "DemoOnly-Roqia-2026",
+        "name": "yamen",
+        "email": "yamen@gmail.com",
+        "password": "1111",
         "score": {
-            "wins": 27,
-            "losses": 15,
-            "draws": 8
-        }
-    },
-    {
-        "name": "Nour Hassan",
-        "email": "nour.hassan@example.com",
-        "password": "DemoOnly-Nour-2026",
-        "score": {
-            "wins": 18,
-            "losses": 24,
-            "draws": 7
-        }
-    },
-    {
-        "name": "Farah Adel",
-        "email": "farah.adel@example.com",
-        "password": "DemoOnly-Farah-2026",
-        "score": {
-            "wins": 21,
-            "losses": 21,
-            "draws": 6
+            "wins": 4,
+            "losses": 0,
+            "draws": 0
         }
     }
 ]
