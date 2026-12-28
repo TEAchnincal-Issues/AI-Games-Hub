@@ -1,0 +1,14 @@
+[
+    {
+        "name": "salma",
+        "phone": "01015794882",
+        "age": 20,
+        "email": "salma@gamil.com",
+        "password": "12345678",
+        "score": {
+            "wins": 0,
+            "losses": 0,
+            "draws": 0
+        }
+    }
+]
