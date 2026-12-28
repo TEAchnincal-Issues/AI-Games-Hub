@@ -14,9 +14,9 @@
         "email": "rahma@gmail.com",
         "password": "56789",
         "score": {
-            "wins": 1,
+            "wins": 3,
             "losses": 0,
-            "draws": 0
+            "draws": 1
         }
     },
     {
@@ -46,6 +46,25 @@
         "score": {
             "wins": 1,
             "losses": 0,
+            "draws": 0
+        }
+    },
+    {"name": "yomna",
+        "email": "yomna@gmail.com",
+        "password": "2468",
+        "score": {
+            "wins": 0,
+            "losses": 0,
+            "draws": 0
+        }
+    },
+    {
+        "name": "yara",
+        "email": "khattab@gmail.com",
+        "password": "12345",
+        "score": {
+            "wins": 7,
+            "losses": 1,
             "draws": 0
         }
     }

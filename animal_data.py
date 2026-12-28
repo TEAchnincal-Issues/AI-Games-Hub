@@ -1,333 +1,507 @@
-"""Animal Knowledge Base for Guess the Animal."""
+
 def animal(name, clues, hints, aliases=None):
- return {
-   "name":name,
-    "aliases":aliases or [],
-    "clues":clues,
-    "hints":hints
- }
-ANIMALS={
+    return {"name": name, "aliases": aliases or [], "clues": clues, "hints": hints}
+
+
+ANIMALS = {
     "easy": [
         animal("Cat", [
-            "It is often found living close to humans.",
-            "It can move quietly without making much noise.",
-            "It uses its body to communicate in different ways.",
-            "It enjoys resting in warm and comfortable places.",
-            "It has whiskers and sharp retractable claws."
-        ], ["It often says meow.", "Many people keep it as a pet."], ["kitten"]),
+            "It has sharp claws that help it climb.",
+            "It uses its whiskers to feel things around it.",
+            "It can see well in low light.",
+            "It cleans its fur by licking it.",
+            "It makes a soft sound called purring when it feels happy.",
+        ], [
+            "It says \"Meow\" and often chases mice. 🐱",
+            "It is a popular pet that likes sitting in warm places.",
+        ], ["kitten"]),
+
         animal("Dog", [
-            "It is known for its strong social bonds.",
-            "It can learn commands through training.",
-            "It has a very strong sense of smell.",
-            "It communicates using sounds and body movements.",
-            "It is often used to help people in different jobs."
-        ], ["It often says woof or bark.", "It is known as man's best friend."], ["puppy"]),
+            "It uses its strong sense of smell to find things.",
+            "It pants with its tongue out when it gets hot.",
+            "It can learn commands like sit and stay.",
+            "It often barks to warn people about strangers.",
+            "It wags its tail when it is excited or happy.",
+        ], [
+            "It says \"Woof woof\" and loves playing fetch. 🦴",
+            "It is often called man's best friend.",
+        ], ["puppy"]),
+
         animal("Lion", [
-            "It lives in groups called prides.",
-            "It is a powerful hunter.",
-            "It spends much of the day resting.",
-            "It is native to parts of Africa and India.",
-            "Adult males usually have a large mane."
-        ], ["It is often called the king of the jungle.", "It is a large wild cat with a mane."]),
+            "The male has a thick mane around its head.",
+            "It lives with its family in a group called a pride.",
+            "It has powerful paws and sharp claws.",
+            "It hunts animals such as zebras and antelopes.",
+            "It makes a very loud roar.",
+        ], [
+            "The male has a large mane and a loud roar. 👑",
+            "Simba from The Lion King is one.",
+        ]),
+
         animal("Elephant", [
-            "It has a very strong memory.",
-            "It lives in close family groups.",
-            "It uses its body to communicate.",
-            "It needs large amounts of food and water.",
-            "It has a long trunk and large ears."
-        ], ["It can use its trunk to pick up objects.", "It is the largest living land animal."]),
+            "It uses its long trunk to pick up food and drink water.",
+            "It has large ears that help it cool down.",
+            "It uses its tusks to dig and move objects.",
+            "It can spray water and dust onto its body.",
+            "It is the largest land animal alive today.",
+        ], [
+            "It has a long trunk and very large ears. 🐘",
+            "Dumbo is a famous cartoon one.",
+        ]),
+
         animal("Rabbit", [
-            "It is usually active around dawn and dusk.",
-            "It can move very quickly by jumping.",
-            "It has a wide field of vision.",
-            "It eats plants and vegetables.",
-            "It has long ears and strong back legs."
-        ], ["It is famous for eating carrots in cartoons.", "It is a small animal that hops."], ["bunny"]),
+            "It has two long ears that can turn toward sounds.",
+            "Its strong back legs help it make big jumps.",
+            "Its front teeth keep growing throughout its life.",
+            "It eats grass, leaves, and other plants.",
+            "It has a short, fluffy tail.",
+        ], [
+            "It hops around and is often shown eating carrots. 🥕",
+            "Bugs Bunny is a famous cartoon one.",
+        ], ["bunny"]),
+
         animal("Penguin", [
-            "It spends much of its life near the ocean.",
-            "It lives in groups.",
-            "It cannot fly through the air.",
-            "It uses its body to move efficiently in water.",
-            "It has a black-and-white body and flipper-like wings."
-        ], ["It is a bird that swims instead of flying.", "It is strongly associated with Antarctica."]),
+            "It is a bird, but its wings are shaped like flippers.",
+            "It uses its flippers to swim underwater.",
+            "Its feathers are black on the back and white on the front.",
+            "It walks with short steps and often slides on its belly.",
+            "Many kinds live in very cold places near the sea.",
+        ], [
+            "It is a black-and-white bird that swims but cannot fly. ❄️",
+            "The movie Happy Feet is about this kind of bird.",
+        ]),
+
         animal("Giraffe", [
-            "It can see far across open landscapes.",
-            "It feeds on parts of plants that other animals cannot easily reach.",
-            "It has a unique pattern on its body.",
-            "It is native to Africa.",
-            "It has an extremely long neck and legs."
-        ], ["It can reach leaves high in trees.", "It is the tallest living land animal."]),
+            "It has a very long neck to reach leaves high in trees.",
+            "Its coat has a pattern of brown patches.",
+            "It has a long, dark tongue for pulling leaves from branches.",
+            "It has two small horn-like parts on top of its head.",
+            "It is the tallest living land animal.",
+        ], [
+            "It has a very long neck and a spotted coat. 🦒",
+            "It eats leaves from the tops of trees.",
+        ]),
+
         animal("Zebra", [
-            "It lives in groups in open grasslands.",
-            "Its appearance helps it blend into a moving group.",
-            "It is closely related to horses.",
-            "Each individual has a unique pattern.",
-            "Its body is covered in black and white stripes."
-        ], ["It looks like a horse with stripes.", "It is famous for its black-and-white pattern."]),
+            "Its body has black and white stripes.",
+            "Each zebra has its own different stripe pattern.",
+            "It eats grass on open African plains.",
+            "It has a mane that stands upright along its neck.",
+            "It is related to horses and donkeys.",
+        ], [
+            "It looks like a horse wearing black-and-white stripes. 🦓",
+            "Marty from Madagascar is one.",
+        ]),
+
         animal("Monkey", [
-            "It is highly social and often lives in groups.",
-            "It can use its hands to handle objects.",
-            "Some types spend most of their time in trees.",
-            "It can learn by observing others.",
-            "Many types have long tails."
-        ], ["It is known for climbing and swinging between trees.", "It is a primate often seen eating bananas in cartoons."]),
+            "Many kinds use their hands to hold food.",
+            "Some kinds use their tails to hold onto branches.",
+            "It can climb trees using its arms and legs.",
+            "It uses calls and sounds to communicate with its group.",
+            "Many kinds eat fruit, leaves, seeds, and insects.",
+        ], [
+            "It is a clever animal often seen climbing trees. 🍌",
+            "Curious George is a famous cartoon one.",
+        ]),
+
         animal("Bear", [
-            "It has a strong sense of smell.",
-            "Some types spend cold seasons in dens.",
-            "It can live in forests and mountainous areas.",
-            "Its diet can include plants, insects, and meat.",
-            "It has a large body and thick fur."
-        ], ["Some types are famous for catching fish in rivers.", "It is a large furry animal often shown with honey."]),
+            "It has a large body, thick fur, and strong legs.",
+            "It has a very good sense of smell.",
+            "Many kinds eat both plants and other animals.",
+            "Some kinds sleep for long periods during winter.",
+            "It can stand on its back legs to look around.",
+        ], [
+            "It is a large, furry animal often shown with honey. 🍯",
+            "Winnie the Pooh is a famous cartoon one.",
+        ]),
+
         animal("Tiger", [
-            "It usually lives alone.",
-            "It is a skilled swimmer.",
-            "It is an important predator in its habitat.",
-            "It has a powerful body and strong jaws.",
-            "It has orange fur with dark stripes."
-        ], ["It is a large wild cat with stripes.", "It is one of the biggest members of the cat family."]),
+            "Its orange fur has black stripes.",
+            "It has stripes on its skin as well as its fur.",
+            "It has sharp teeth and strong front legs.",
+            "It is a good swimmer and often likes water.",
+            "It is the largest member of the cat family.",
+        ], [
+            "It is a large wild cat with orange fur and black stripes. 🐅",
+            "Shere Khan from The Jungle Book is one.",
+        ]),
+
         animal("Dolphin", [
-            "It is known for its intelligence.",
-            "It lives in social groups.",
-            "It uses sound to understand its surroundings.",
-            "It needs to come to the surface to breathe.",
-            "It has a streamlined body and a curved mouth."
-        ], ["It communicates using clicks and whistles.", "It is a smart marine mammal often seen jumping out of water."]),
+            "It breathes air through a hole on top of its head.",
+            "It uses clicks and sounds to communicate.",
+            "It uses sound echoes to find food underwater.",
+            "It has a smooth body and two side flippers.",
+            "It is a mammal that gives birth to live babies.",
+        ], [
+            "It is a smart sea mammal that jumps out of the water. 🌊",
+            "It has a curved mouth that often looks like a smile.",
+        ]),
+
         animal("Horse", [
-            "It can run at high speeds.",
-            "It has been important in human history.",
-            "It communicates using sounds and body language.",
-            "It is a plant-eating animal.",
-            "It has hooves and a long mane."
-        ], ["People can ride it.", "It is commonly used in races and riding."]),
+            "It has a long face and a mane on its neck.",
+            "Its hard feet are called hooves.",
+            "People may put metal shoes on its hooves.",
+            "Its baby is called a foal.",
+            "It can run fast and is often ridden by people.",
+        ], [
+            "People ride it using a saddle. 🏇",
+            "It says \"Neigh\" and is often kept on farms.",
+        ]),
+
         animal("Cow", [
-            "It usually lives in groups.",
-            "It spends much of its day eating plants.",
-            "It has a complex digestive system.",
-            "It is commonly raised on farms.",
-            "It produces milk and has four stomach compartments."
-        ], ["It is a farm animal that says moo.", "People commonly get milk from it."], ["cattle"]),
+            "It has a large body and usually eats grass.",
+            "It has a wide nose and a long tail.",
+            "A female can produce milk for her baby.",
+            "Its baby is called a calf.",
+            "It makes a sound like \"Moo\".",
+        ], [
+            "It is a farm animal that gives us milk. 🐄",
+            "Its milk can be used to make cheese and yogurt.",
+        ], ["cattle"]),
+
         animal("Sheep", [
-            "It usually stays close to its group.",
-            "It is raised in many countries.",
-            "It feeds mainly on grass.",
-            "Its coat needs regular care in many breeds.",
-            "It has thick wool that can be used to make clothes."
-        ], ["It is known for producing wool.", "It is a farm animal that says baa."])
+            "Its body is covered with thick wool.",
+            "People cut its wool to make clothes and blankets.",
+            "It eats grass and other plants.",
+            "Its baby is called a lamb.",
+            "It makes a sound like \"Baa\".",
+        ], [
+            "It is a farm animal with a thick woolly coat. 🐑",
+            "Its wool can be used to make warm sweaters.",
+        ]),
     ],
 
     "medium": [
         animal("Kangaroo", [
-            "It moves using powerful back legs.",
-            "It can travel long distances while moving.",
-            "It is native to Australia.",
-            "Its tail helps it balance.",
-            "Females carry their young in a pouch."
-        ], ["Its baby is called a joey.", "It carries its baby in a pouch."]),
+            "It moves by making strong jumps with its back legs.",
+            "It uses its thick tail to balance its body.",
+            "The female has a pouch on her belly for her baby.",
+            "Its baby is called a joey.",
+            "It is a famous animal from Australia.",
+        ], [
+            "It carries its baby in a pouch and jumps on two legs. 🦘",
+            "You can often see it on pictures of Australia.",
+        ]),
+
         animal("Flamingo", [
-            "It often gathers in very large groups.",
-            "It feeds in shallow water.",
-            "Its unusual feeding method involves turning its head.",
-            "Its color comes partly from its diet.",
-            "It has long legs, a curved bill, and pink feathers."
-        ], ["It often stands on one leg.", "It is a tall pink bird."]),
+            "It has long, thin legs and a long curved neck.",
+            "It often stands on one leg while resting.",
+            "It uses its curved bill to filter food from water.",
+            "Its feathers become pink because of food it eats.",
+            "It often lives in groups near shallow lakes.",
+        ], [
+            "It is a tall pink bird with long legs. 🦩",
+            "It often stands on one leg in shallow water.",
+        ]),
+
         animal("Owl", [
-            "It can turn its head much farther than humans can.",
-            "It has excellent hearing.",
-            "It can move very quietly while hunting.",
-            "It often rests during daylight.",
-            "It has large forward-facing eyes."
-        ], ["It is famous for saying hoo hoo.", "It is a bird that is often active at night."]),
+            "Its large eyes face forward on its round face.",
+            "It can turn its head much farther than people can.",
+            "Its soft feathers help it fly quietly.",
+            "Many kinds hunt mice and other small animals at night.",
+            "It has sharp claws called talons.",
+        ], [
+            "It is a bird that often hunts at night and says \"Hoo\". 🌙",
+            "Hedwig from Harry Potter is one.",
+        ]),
+
         animal("Fox", [
-            "It is usually cautious around unfamiliar animals.",
-            "It can adapt to many different environments.",
-            "It uses its hearing to locate small animals.",
-            "It is known for being clever in stories.",
-            "It has a pointed face and a bushy tail."
-        ], ["It is a wild animal related to dogs.", "It often has reddish fur and a bushy tail."]),
+            "It has a pointed nose and large, upright ears.",
+            "Its thick bushy tail is often called a brush.",
+            "It uses its sharp hearing to find small animals.",
+            "It often hunts rabbits, mice, and other small animals.",
+            "Its home is called a den.",
+        ], [
+            "It is often orange with a thick, bushy tail. 🦊",
+            "Nick Wilde from Zootopia is one.",
+        ]),
+
         animal("Camel", [
-            "It can survive in environments with little water.",
-            "It has special adaptations for harsh conditions.",
-            "It can close its nostrils during sandstorms.",
-            "It has broad feet that help it walk on soft ground.",
-            "It is known for its humps."
-        ], ["It is commonly associated with deserts.", "It is sometimes called the ship of the desert."]),
+            "It has one or two humps on its back.",
+            "Its long eyelashes help keep sand away from its eyes.",
+            "Its wide feet help it walk on soft sand.",
+            "It can close its nostrils during dusty sandstorms.",
+            "People use it to travel and carry loads in deserts.",
+        ], [
+            "It has humps on its back and wide feet for walking on sand. 🐪",
+            "It is often called the ship of the desert.",
+        ]),
+
         animal("Koala", [
-            "It spends most of its time resting.",
-            "It is a tree-dwelling animal.",
-            "It has a very limited diet.",
-            "It is native to Australia.",
-            "It mainly eats eucalyptus leaves."
-        ], ["It sleeps for many hours each day.", "It is a furry Australian animal often mistaken for a bear."]),
+            "It spends most of its time sitting in eucalyptus trees.",
+            "It eats mainly eucalyptus leaves.",
+            "It has large, fluffy ears and a big dark nose.",
+            "It has strong claws that help it climb tree trunks.",
+            "Its baby stays in its mother's pouch when it is very young.",
+        ], [
+            "It is a grey Australian animal that eats eucalyptus leaves. 🌿",
+            "It is often seen holding onto a tree trunk.",
+        ]),
+
         animal("Panda", [
-            "It belongs to the bear family.",
-            "It spends much of its day eating.",
-            "It has a special wrist bone that helps it hold food.",
-            "It is native to mountain forests in China.",
-            "It is famous for its black-and-white fur and bamboo diet."
-        ], ["It mainly eats bamboo.", "It is a black-and-white bear."], ["giant panda"]),
+            "It has black fur around its eyes, ears, and legs.",
+            "It eats bamboo for most of its food.",
+            "It has strong jaws for chewing hard bamboo.",
+            "It has an extra wrist bone that helps it hold bamboo.",
+            "It is a bear that lives in mountain forests in China.",
+        ], [
+            "It is a black-and-white bear that loves bamboo. 🎋",
+            "Po from Kung Fu Panda is one.",
+        ], ["giant panda"]),
+
         animal("Wolf", [
-            "It often works with others when hunting.",
-            "It communicates over long distances.",
-            "It has a strong social structure.",
-            "It is an ancestor of domestic dogs.",
-            "It is known for howling."
-        ], ["It is often associated with packs.", "It is a wild relative of the dog."]),
+            "It has a thick coat of fur and a long bushy tail.",
+            "It uses howls to communicate with other members of its group.",
+            "It often hunts together with its pack.",
+            "It has strong jaws and sharp teeth.",
+            "It is a wild animal closely related to domestic dogs.",
+        ], [
+            "It is a wild dog-like animal that howls with its pack. 🌕",
+            "It is the animal in the story of Little Red Riding Hood.",
+        ]),
+
         animal("Eagle", [
-            "It can spot small animals from far away.",
-            "It builds large nests.",
-            "It is a powerful bird of prey.",
-            "It has strong feet and curved claws.",
-            "It has a hooked beak and broad wings."
-        ], ["It is a symbol of strength in many cultures.", "It is a large bird with excellent eyesight."]),
+            "It has a strong, hooked beak for tearing food.",
+            "Its feet have long, sharp claws called talons.",
+            "It has very sharp eyesight for spotting prey.",
+            "It builds large nests high in trees or on cliffs.",
+            "It is a large bird of prey.",
+        ], [
+            "It is a powerful bird with a hooked beak and sharp talons. 🦅",
+            "The eagle appears on Egypt's coat of arms.",
+        ]),
+
         animal("Crocodile", [
-            "It can remain still for long periods.",
-            "It is an excellent swimmer.",
-            "It has a powerful bite.",
-            "It often lives in rivers and wetlands.",
-            "Its eyes and nostrils are positioned on top of its head."
-        ], ["It is a large reptile with a long snout.", "It looks like an alligator but belongs to a different group."]),
+            "It has a long body covered with hard, bumpy scales.",
+            "Its eyes and nostrils are near the top of its head.",
+            "It uses its powerful tail to swim.",
+            "It has strong jaws filled with sharp teeth.",
+            "It can stay almost completely underwater while waiting for prey.",
+        ], [
+            "It is a large reptile with a long snout and strong jaws. 🐊",
+            "The ancient Egyptian god Sobek was shown with its head.",
+        ]),
+
         animal("Octopus", [
-            "It is known for solving problems.",
-            "It can squeeze through very small spaces.",
-            "It can change its appearance to blend in.",
-            "It has a soft body and no internal skeleton.",
-            "It has eight arms with suckers."
-        ], ["It can release ink to escape danger.", "It is a sea animal with eight arms."]),
+            "It has eight arms covered with suckers.",
+            "It can change the color and pattern of its skin.",
+            "It can release a cloud of ink to help it escape.",
+            "It has three hearts and blue blood.",
+            "It can squeeze through small spaces because it has no bones.",
+        ], [
+            "It is a sea animal with eight arms. 🐙",
+            "It can squirt ink when it feels threatened.",
+        ]),
+
         animal("Seal", [
-            "It spends time both on land and in water.",
-            "It uses its body shape to swim efficiently.",
-            "It often rests in groups.",
-            "It has a thick layer of fat that helps keep it warm.",
-            "It has flippers instead of ordinary legs."
-        ], ["It is often seen resting on beaches or ice.", "It is a marine mammal with flippers and whiskers."]),
+            "It has flippers instead of feet for swimming.",
+            "It has a layer of fat under its skin to keep warm.",
+            "Its whiskers help it sense movement in the water.",
+            "It comes onto land or ice to rest.",
+            "It eats fish and other sea animals.",
+        ], [
+            "It is a sea mammal with flippers and long whiskers. 🦭",
+            "You may see it resting on rocks or ice.",
+        ]),
+
         animal("Peacock", [
-            "It uses its appearance during courtship.",
-            "It spends much of its time on the ground.",
-            "It can fly short distances.",
-            "It is native to parts of South Asia.",
-            "The male has a large colorful fan of feathers."
-        ], ["It spreads its colorful feathers like a fan.", "It is famous for its beautiful tail."], ["peafowl"]),
+            "The male has very long, colorful tail feathers.",
+            "Its tail feathers have round marks that look like eyes.",
+            "It spreads its tail like a large fan.",
+            "It has a small crest of feathers on its head.",
+            "It is a large bird native to South Asia.",
+        ], [
+            "It is a colorful bird famous for its huge fan-shaped tail. 🦚",
+            "The male shows its bright feathers during courtship.",
+        ], ["peafowl"]),
+
         animal("Squirrel", [
-            "It is quick and agile.",
-            "It often stores food for later.",
-            "It can climb trees very well.",
-            "It uses its tail to help with balance.",
-            "It is known for collecting nuts."
-        ], ["It is often seen in parks climbing trees.", "It is a small animal famous for collecting acorns and nuts."]),
+            "It has a large, bushy tail.",
+            "It uses its sharp claws to climb trees.",
+            "It holds nuts and seeds with its front paws while eating.",
+            "It often hides food in the ground for later.",
+            "It can run along branches and jump between trees.",
+        ], [
+            "It is a small tree-climbing animal that collects nuts. 🌰",
+            "It has a bushy tail and often eats acorns.",
+        ]),
+
         animal("Hedgehog", [
-            "It is usually active at night.",
-            "It curls into a ball when threatened.",
-            "It searches for food close to the ground.",
-            "It has a strong sense of smell.",
-            "Its back is covered with short, sharp spines."
-        ], ["It protects itself by rolling into a ball.", "It is a small animal covered in spines."])
+            "Its back is covered with short, sharp spines.",
+            "It rolls into a tight ball when it feels threatened.",
+            "It has a pointed nose that helps it search for food.",
+            "It often eats insects, worms, and other small creatures.",
+            "It usually looks for food at night.",
+        ], [
+            "It is a small animal with a back full of spines. 🦔",
+            "When scared, it curls into a prickly ball.",
+        ]),
     ],
 
     "hard": [
         animal("Platypus", [
-            "It spends time searching for food underwater.",
-            "It can detect electrical signals from prey.",
-            "It is native to eastern Australia.",
-            "It is one of the few mammals that lay eggs.",
-            "It has a bill resembling that of a duck."
-        ], ["It lays eggs despite being a mammal.", "It has a duck-like bill and webbed feet."], ["duck billed platypus"]),
+            "It has a flat bill that looks like a duck's bill.",
+            "Its feet are webbed, which helps it swim.",
+            "It has a flat, wide tail.",
+            "The female lays eggs instead of giving birth to live babies.",
+            "It lives in rivers and streams in eastern Australia.",
+        ], [
+            "It is an Australian animal with a duck-like bill. 🥚",
+            "It has webbed feet, a flat tail, and lays eggs.",
+        ], ["duck billed platypus"]),
+
         animal("Chameleon", [
-            "It can move each eye independently.",
-            "It uses a special way to catch distant prey.",
-            "Its feet are adapted for gripping branches.",
-            "It can change color for communication and temperature regulation.",
-            "It has a long, sticky tongue."
-        ], ["It is famous for changing its skin color.", "It is a lizard with eyes that can look in different directions."]),
+            "Its eyes can move in different directions at the same time.",
+            "It catches insects with a very long, sticky tongue.",
+            "Its feet are shaped to grip branches.",
+            "It can change its skin color for communication and temperature control.",
+            "It can move each eye separately to look around.",
+        ], [
+            "It is a lizard known for changing its skin color. 🎨",
+            "It catches insects with a long, sticky tongue.",
+        ]),
+
         animal("Armadillo", [
-            "It often searches for insects underground.",
-            "It has strong claws for digging.",
-            "It is native to the Americas.",
-            "Its body is protected by bony plates.",
-            "Some species can roll into a ball."
-        ], ["Its name is associated with being armored.", "It is a mammal with a protective shell-like covering."]),
+            "Its body is covered with hard plates that act like armor.",
+            "It uses its strong claws to dig for food.",
+            "It often eats insects such as ants and termites.",
+            "Some kinds can roll their bodies into a ball.",
+            "It is found mainly in Central and South America.",
+        ], [
+            "It is a small mammal with a hard, armored body. 🛡️",
+            "It digs with strong claws and some kinds can roll up.",
+        ]),
+
         animal("Meerkat", [
-            "It lives in groups with cooperative behavior.",
-            "Some members watch for danger while others search for food.",
-            "It lives in dry regions of southern Africa.",
-            "It spends a lot of time digging.",
-            "It often stands upright to look around."
-        ], ["It is famous for standing on its hind legs like a lookout.", "It is a small mammal that lives in groups in the desert."]),
+            "It has dark patches around its eyes.",
+            "It often stands upright on its back legs to look for danger.",
+            "One member of the group may watch while others search for food.",
+            "It digs underground tunnels where the group can hide.",
+            "It lives in dry areas of southern Africa.",
+        ], [
+            "It is a small animal that often stands upright like a lookout. 👀",
+            "Timon from The Lion King is one.",
+        ]),
+
         animal("Sloth", [
-            "It has a very low metabolic rate.",
-            "It spends most of its life hanging from branches.",
-            "It is an excellent swimmer despite moving slowly on land.",
-            "It lives in Central and South American forests.",
-            "It moves very slowly and has long curved claws."
-        ], ["It is famous for moving extremely slowly.", "It spends much of its life hanging upside down from trees."]),
+            "It has long, curved claws that help it hang from branches.",
+            "It spends most of its life hanging upside down in trees.",
+            "It moves very slowly to save energy.",
+            "Green algae can grow in its thick fur.",
+            "It lives in the forests of Central and South America.",
+        ], [
+            "It is a slow-moving animal that hangs from tree branches. 🦥",
+            "Flash from Zootopia is a famous cartoon example.",
+        ]),
+
         animal("Porcupine", [
-            "It is generally active at night.",
-            "It uses a defensive strategy rather than chasing predators.",
-            "It can climb trees in some species.",
-            "It is a rodent.",
-            "Its body is covered with sharp protective quills."
-        ], ["Its body has sharp quills for protection.", "It is a rodent that looks somewhat like a spiky hedgehog."]),
+            "Its body is covered with sharp quills.",
+            "It raises its quills when it feels threatened.",
+            "It uses its strong teeth to chew bark, roots, and plants.",
+            "It is a rodent, like a mouse or a beaver.",
+            "Its quills can come loose when they touch another animal.",
+        ], [
+            "It is a rodent covered with sharp protective quills. 🦔",
+            "Its sharp quills help protect it from enemies.",
+        ]),
+
         animal("Narwhal", [
-            "It lives in cold Arctic waters.",
-            "It is a type of toothed whale.",
-            "It can dive to great depths.",
-            "It uses sound to navigate underwater.",
-            "Males often have a long spiral tusk."
-        ], ["It is sometimes called the unicorn of the sea.", "It is an Arctic whale with a long spiral tusk."]),
+            "It is a whale that lives in cold Arctic waters.",
+            "The male usually has one long, twisted tooth.",
+            "It uses clicks and whistles to communicate underwater.",
+            "It has no dorsal fin on its back.",
+            "It swims under sea ice and comes up through openings to breathe.",
+        ], [
+            "It is an Arctic whale with a long, spiral tooth. 🦄",
+            "People sometimes call it the unicorn of the sea.",
+        ]),
+
         animal("Axolotl", [
-            "It can regrow several parts of its body.",
-            "It usually remains in water throughout its life.",
-            "It is native to lakes around Mexico City.",
+            "It has feathery gills on both sides of its head.",
+            "It keeps its young-looking features even as an adult.",
+            "It can regrow lost legs and parts of some organs.",
+            "It lives in freshwater lakes and canals near Mexico City.",
             "It is a type of salamander.",
-            "It has feathery external gills around its head."
-        ], ["It is famous for regenerating lost limbs.", "It is an aquatic salamander with external gills."]),
+        ], [
+            "It is a water animal with feathery gills outside its head. 🌊",
+            "It can grow back a lost leg.",
+        ]),
+
         animal("Pangolin", [
-            "It is mostly active at night.",
-            "It uses a long tongue to collect food.",
-            "It has no teeth.",
-            "It curls into a tight ball when threatened.",
-            "Its body is covered with overlapping keratin scales."
-        ], ["It is the only mammal covered in large protective scales.", "It feeds mainly on ants and termites."]),
+            "Its body is covered with hard scales made of keratin.",
+            "It rolls into a tight ball when it is in danger.",
+            "It uses a long, sticky tongue to catch ants and termites.",
+            "It has no teeth and swallows small stones to help grind food.",
+            "It is the only mammal covered in large protective scales.",
+        ], [
+            "It is a mammal with scales that eats ants and termites. 🐜",
+            "When scared, it rolls into a ball for protection.",
+        ]),
+
         animal("Wombat", [
-            "It is a strong digger.",
-            "It is mostly active during the night.",
-            "It is native to Australia.",
-            "It has a backward-facing pouch.",
-            "It is known for producing cube-shaped droppings."
-        ], ["Its droppings are famously cube-shaped.", "It is a short-legged Australian marsupial."]),
+            "It is a strong Australian animal that digs underground homes.",
+            "It has short, powerful legs and strong claws for digging.",
+            "Its pouch opens toward its back legs.",
+            "It has a hard, thick bottom that helps protect it in its burrow.",
+            "It produces droppings shaped like small cubes.",
+        ], [
+            "It is a stocky Australian animal that digs burrows. 🇦🇺",
+            "Its droppings are shaped like little cubes.",
+        ]),
+
         animal("Tapir", [
-            "It is a strong swimmer.",
-            "It often feeds on leaves and fruit.",
-            "It lives in forests and wetlands.",
+            "It has a short, flexible snout that looks like a tiny trunk.",
+            "It uses its snout to grab leaves, fruit, and other plants.",
+            "Its young have stripes and spots that help hide them.",
+            "It has four toes on each front foot and three on each back foot.",
             "It is related to horses and rhinoceroses.",
-            "It has a short, flexible snout."
-        ], ["It looks a little like a pig with a short trunk.", "It is a forest mammal with a flexible nose."]),
+        ], [
+            "It is a forest animal with a short, bendy nose. 🐽",
+            "Its babies have striped and spotted coats.",
+        ]),
+
         animal("Anteater", [
-            "It has a very specialized diet.",
-            "It uses its strong claws to open insect nests.",
-            "It has a long tongue that can move quickly.",
-            "It has a long snout and no teeth.",
-            "It mainly feeds on ants and termites."
-        ], ["Its name describes its favorite food.", "It uses a long sticky tongue to eat ants."], ["giant anteater"]),
+            "It has a very long, narrow snout.",
+            "It uses its long, sticky tongue to catch ants and termites.",
+            "It has strong claws for opening insect nests.",
+            "It has no teeth.",
+            "Its large, bushy tail can help keep it warm.",
+        ], [
+            "It has a long snout and eats ants and termites. 🐜",
+            "It catches insects with a long, sticky tongue.",
+        ], ["giant anteater"]),
+
         animal("Okapi", [
-            "It is difficult to spot in its natural habitat.",
-            "It has a long tongue that helps it reach leaves.",
-            "It lives in dense forests in central Africa.",
-            "It is closely related to giraffes.",
-            "It has zebra-like stripes on its legs."
-        ], ["It is related to the giraffe but has striped legs.", "It is a rare forest animal from the Democratic Republic of the Congo."]),
+            "Its back legs have black-and-white stripes.",
+            "Its body is dark brown with a reddish color.",
+            "It has a long, dark tongue that helps it pull leaves from branches.",
+            "It lives in the rainforests of the Democratic Republic of the Congo.",
+            "It is the closest living relative of the giraffe.",
+        ], [
+            "It has striped legs but is related to the giraffe. 🦒",
+            "It is a shy forest animal from Central Africa.",
+        ]),
+
         animal("Capybara", [
-            "It is highly social and often lives in groups.",
-            "It spends much of its time near water.",
-            "It can remain underwater for several minutes.",
-            "It is native to South America.",
-            "It is the world's largest living rodent."
-        ], ["It is a very large rodent that loves water.", "It is famous for its calm behavior and social nature."]),
+            "It is the largest living rodent.",
+            "It has partly webbed feet that help it swim.",
+            "It spends a lot of time in water to stay cool and escape danger.",
+            "It has a short face, small ears, and almost no visible tail.",
+            "It lives in groups near rivers, lakes, and wetlands in South America.",
+        ], [
+            "It is a large, calm-looking rodent that loves water. 🏞️",
+            "It looks like a giant guinea pig and is an excellent swimmer.",
+        ]),
+
         animal("Lemur", [
-            "It is native to an island off the coast of Africa.",
-            "It uses scent to communicate.",
-            "It can move through trees using strong limbs.",
-            "Many species are active during the day.",
-            "It often has a long tail and large eyes."
-        ], ["It is strongly associated with Madagascar.", "It is a primate often recognized by its ringed tail."])
-    ]
+            "It lives naturally only on the island of Madagascar.",
+            "Many kinds have long tails with black-and-white rings.",
+            "It has large eyes that help it see in low light.",
+            "It uses scent from glands to mark places and communicate.",
+            "It spends time climbing and jumping between trees.",
+        ], [
+            "It is a tree-climbing animal found only in Madagascar. 🏝️",
+            "King Julien from Madagascar is a ring-tailed one.",
+        ]),
+    ],
 }
