@@ -35,9 +35,15 @@ def play(score):
 
     while attempts > 0:
         print()
-        print("1. Guess the number")
-        print("2. Hint")
-        choice = ask_int("Choose 1 or 2: ", 1, 2)
+
+        if hints > 0:
+            print("1. Guess the number")
+            print("2. Hint")
+            choice = ask_int("Choose 1 or 2: ", 1, 2)
+        else:
+            print("You have no hints left.")
+            print("Now you have to guess the number.")
+            choice = 1
 
         if choice == 2:
             if hints == 0:
