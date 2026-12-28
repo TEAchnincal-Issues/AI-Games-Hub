@@ -28,5 +28,15 @@
             "losses": 0,
             "draws": 0
         }
+    },
+    {
+        "name": "Menna btl3b",
+        "email": "mennadiab310@gmail.com",
+        "password": "menna",
+        "score": {
+            "wins": 1,
+            "losses": 0,
+            "draws": 1
+        }
     }
 ]
