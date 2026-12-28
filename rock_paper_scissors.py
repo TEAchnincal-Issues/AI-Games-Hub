@@ -11,7 +11,7 @@ pip install colorama
 
 import random as rd
 from utils import ask_choice, ask_difficulty 
-from colorama import init, Back, Style
+from colorama import init, Back
 
 init(autoreset=True)
 
